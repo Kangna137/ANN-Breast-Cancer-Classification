@@ -1,5 +1,7 @@
 # ANN Breast Cancer Classification
 
+![Python checks](https://github.com/Kangna137/ANN-Breast-Cancer-Classification/actions/workflows/python-checks.yml/badge.svg)
+
 A small educational binary-classification application that uses a feedforward artificial neural network implemented with NumPy and exposes batch predictions through Gradio.
 
 > **Medical safety:** This project is for learning and demonstration only. It is not a medical device and must not be used for diagnosis, screening, treatment, or clinical decisions.
