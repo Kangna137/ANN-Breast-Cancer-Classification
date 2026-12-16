@@ -3,6 +3,7 @@ import gradio as gr
 import numpy as np
 import pandas as pd
 import joblib
+from pathlib import Path
 
 
 # Expected feature names and order
@@ -19,15 +20,17 @@ FEATURE_NAMES = [
 ]
 
 
-# Load trained model
-weights = np.load("model/weights.npz")
+# Load trained model files relative to this script, not the terminal directory.
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR / "model"
+weights = np.load(MODEL_DIR / "weights.npz")
 
 w1 = weights["w1"]
 b1 = weights["b1"]
 w2 = weights["w2"]
 b2 = weights["b2"]
 
-scaler = joblib.load("model/scaler.pkl")
+scaler = joblib.load(MODEL_DIR / "scaler.pkl")
 
 
 def predict(file):
